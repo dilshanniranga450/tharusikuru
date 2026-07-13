@@ -1,0 +1,22 @@
+node_modules/
+dist/
+server-app/
+sweph/
+poppler/bin/
+backend/chromium/
+*.log
+
+# Separate products / internal material — not part of the open-source desktop app
+mobile/
+marketing/
+
+# Secrets — never commit env files. Report API keys go in the app's userData
+# config.json (see docs/REPORTS.md), never in the repo.
+.env
+*.env
+.env.backup
+
+# Internal handoff notes — document the removed licensing/server system and
+# contain internal paths + a license key. Kept on disk but not published.
+HANDOFF-SERVER.md
+HANDOFF-WINDOWS.md

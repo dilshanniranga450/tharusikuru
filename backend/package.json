@@ -1,0 +1,12 @@
+{
+  "name": "tharusikuru-report-engine",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vedic chart + AI report generation engine, bundled into the Tharusikuru desktop app (resources/backend).",
+  "license": "GPL-3.0-or-later",
+  "main": "report/writer.js",
+  "dependencies": {
+    "pdf-lib": "^1.17.1",
+    "puppeteer": "^24.43.1"
+  }
+}

@@ -1,0 +1,9 @@
+# Normalize line endings: store text as LF in the repo, check out native.
+* text=auto eol=lf
+
+# Treat known binaries as binary (no EOL normalization / diffing).
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.ico binary
+*.docx binary

@@ -1,0 +1,87 @@
+{
+  "name": "tharusikuru-desktop",
+  "productName": "තරු සිකුරු",
+  "version": "1.0.14",
+  "description": "Tharusikuru Vedic Astrology — open-source Windows desktop edition (Vedic charts, panchanga & astrology tools; charts run fully offline).",
+  "private": true,
+  "license": "GPL-3.0-or-later",
+  "main": "main.js",
+  "author": "Tharusikuru",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis",
+    "pack": "electron-builder --dir"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.9",
+    "express": "4.22.1"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8",
+    "rcedit": "^5.0.2"
+  },
+  "build": {
+    "appId": "lk.tharusikuru.desktop",
+    "productName": "Tharusikuru",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "afterPack": "./afterPack.js",
+    "publish": [
+      {
+        "provider": "generic",
+        "url": "https://tharusikuru.lk/software/"
+      }
+    ],
+    "files": [
+      "main.js",
+      "embed-server.js",
+      "singlish-inject.js",
+      "places-lk.json",
+      "logo.jpg",
+      "node_modules/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "server-app",
+        "to": "app",
+        "filter": [
+          "**/*",
+          "!**/node_modules/.cache/**"
+        ]
+      },
+      {
+        "from": "backend",
+        "to": "backend"
+      },
+      {
+        "from": "sweph",
+        "to": "sweph"
+      },
+      {
+        "from": "poppler",
+        "to": "poppler"
+      }
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "Tharusikuru-Setup-${version}.${ext}",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "තරු සිකුරු"
+    }
+  }
+}
